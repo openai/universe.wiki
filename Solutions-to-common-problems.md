@@ -5,8 +5,9 @@ If you get something like this:
 libGL error: No matching fbConfigs or visuals found
 libGL error: failed to load driver: swrast
 ```
-see here:
-http://askubuntu.com/questions/541343/problems-with-libgl-fbconfigs-swrast-through-each-update/566522#566522
+then it's not able to create an OpenGL window to show you the environment running.
+ * On OSX, make sure you have [XQuartz](https://www.xquartz.org/) installed.
+ * On Ubuntu, see here: http://askubuntu.com/questions/541343/problems-with-libgl-fbconfigs-swrast-through-each-update/566522#566522
 
 
 ## git-lfs fails inside container (universe.flashgames environments)
