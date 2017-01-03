@@ -1,4 +1,3 @@
-# Solutions to Universe problems
 
 ## universe env.render() fails with libGL error
 If you get something like this:
