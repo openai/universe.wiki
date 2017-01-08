@@ -1,4 +1,31 @@
 
+## gym.make fails with `AttributeError: module 'gym' has no attribute 'make'`
+
+When python sees `import gym`, it searches a list of places (including your current directory) for a module called gym. If you've called your test program `gym.py` or `universe.py`, you're going to have a bad time. Name them something else, and be sure to delete any `gym.pyc` or `universe.pyc` files that Python has cached.
+
+You can verify that Python is finding the right things with
+```
+$ python
+>>> import gym
+gym
+>>> gym.__file__
+'/Users/tlb/openai/gym/gym/__init__.py'
+```
+
+## gym.make fails with `Failed to register layer: Error processing tar file(gzip: invalid checksum)`
+
+For example,
+```
+[2017-01-07 20:34:35,146] Image quay.io/openai/universe.flashgames:0.20.21 not present locally; pulling                                                       
+0.20.21: Pulling from openai/universe.flashgames
+aed15891ba52: Pull complete
+773ae8583d14: Pull complete
+...
+universe.remotes.compose.progress_stream.StreamOutputError: failed to register layer: Error processing tar file(gzip: invalid checksum):
+```
+
+This can happen when Docker's network connection is interrupt while downloading the remote image. Try again, or download the image manually with `docker pull quay.io/openai/universe.flashgames:0.20.21` (replace the version with the version Universe was trying to download.
+
 ## universe env.render() fails with libGL error
 If you get something like this:
 ```
