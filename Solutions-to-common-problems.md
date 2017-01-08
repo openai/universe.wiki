@@ -12,20 +12,6 @@ gym
 '/Users/tlb/openai/gym/gym/__init__.py'
 ```
 
-## gym.make fails with `Failed to register layer: Error processing tar file(gzip: invalid checksum)`
-
-For example,
-```
-[2017-01-07 20:34:35,146] Image quay.io/openai/universe.flashgames:0.20.21 not present locally; pulling                                                       
-0.20.21: Pulling from openai/universe.flashgames
-aed15891ba52: Pull complete
-773ae8583d14: Pull complete
-...
-universe.remotes.compose.progress_stream.StreamOutputError: failed to register layer: Error processing tar file(gzip: invalid checksum):
-```
-
-This can happen when Docker's network connection is interrupt while downloading the remote image. Try again, or download the image manually with `docker pull quay.io/openai/universe.flashgames:0.20.21` (replace the version with the version Universe was trying to download.
-
 ## universe env.render() fails with libGL error
 If you get something like this:
 ```
@@ -69,12 +55,16 @@ that means there's a network problem. Things to check:
 
  * Docker can lose its network configuration when your computer switches networks. See [I can't reach Docker Hub from my home network](https://success.docker.com/Cloud/Solve/I_can't_reach_Docker_Hub_from_my_home_network)
 
-
- * The docker container is about 1.5 GB, so it can take a while on a slow network. Starting a universe environment will
- pull it automatically, but you can also do it manually like this:
- ```sh
- docker pull quay.io/openai/universe.flashgames:latest
- ```
+ * Docker can fail to download a layer. For example,
+  ```
+  [2017-01-07 20:34:35,146] Image quay.io/openai/universe.flashgames:0.20.21 not present locally; pulling                                                       
+  0.20.21: Pulling from openai/universe.flashgames
+  aed15891ba52: Pull complete
+  773ae8583d14: Pull complete
+  ...
+  universe.remotes.compose.progress_stream.StreamOutputError: failed to register layer: Error processing tar file(gzip: invalid checksum):
+  ```
+  This can happen when Docker's network connection is interrupted while downloading the remote image. Try again, or download the image manually with `docker pull quay.io/openai/universe.flashgames:0.20.21` (replace the version with the version Universe was trying to download.
 
  * If you're in China, the GFW may block access to quay.io. [Daocloud](www.daocloud.io)
  has a mirror inside China. Sign up for it at https://www.daocloud.io/mirror#accelerator-doc. It'll give
