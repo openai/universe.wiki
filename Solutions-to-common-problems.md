@@ -76,3 +76,12 @@ that means there's a network problem. Things to check:
  ```
  $ export OPENAI_DOCKER_REPO=docker.io/openai
  ```
+
+## Building go-vncdriver fails with `undefined reference` errors
+
+If you're using pyenv and get errors like:
+```
+/home/user/.pyenv/versions/3.5.2/lib/libpython3.5m.a(floatobject.o): In function `float_is_integer':
+/tmp/python-build.20161207101855.17159/Python-3.5.2/Objects/floatobject.c:812: undefined reference to `floor'
+```
+you need to rebuild pyenv to support shared libraries. See [solution](https://github.com/openai/go-vncdriver/issues/16#issuecomment-272423954)
