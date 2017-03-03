@@ -85,3 +85,14 @@ If you're using pyenv and get errors like:
 /tmp/python-build.20161207101855.17159/Python-3.5.2/Objects/floatobject.c:812: undefined reference to `floor'
 ```
 you need to rebuild pyenv to support shared libraries. See [solution](https://github.com/openai/go-vncdriver/issues/16#issuecomment-272423954)
+
+
+## Flashgames environments won't start
+
+Universe environments need a lot of CPU power to run. Most environments need 2 cores of a modern Intel CPU, to run the Flash engine, browser, renderer, X11 server, VNC server, and the 'vexpect' logic to start games by detecting visual elements on the screen and clicking buttons. If you see many of these:
+```
+universe-98PmJS-0 | [2017-03-02 06:16:44,043] [play_vexpect] Fell behind by 0.4378662109375s from target; losing 26 frames
+```
+your computer is too slow or too heavily loaded.
+
+If you're using AWS EC2 instances, an `c4.xlarge` is a good choice for a single worker and environment, and a `c4.4xlarge ` is a good choice for 4 agent workers + 4 environments. The `t2.*` instances are not suitable.
